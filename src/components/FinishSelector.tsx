@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, Check, Truck, ShieldCheck, Ruler } from "lucide-react";
+import { assetPath } from "@/lib/assets";
 
 /**
  * KỸ THUẬT 5: Shared-Element `layoutId` Finish Switcher & Warm Color Morphing
@@ -67,7 +68,7 @@ export default function FinishSelector() {
           <div className="relative z-10 overflow-hidden rounded-[2rem] border border-stone-200/80 bg-white shadow-[0_24px_60px_rgba(120,90,60,0.12)]">
             <motion.img
               key={selected.id}
-              src="/images/tower-hero.jpg"
+              src={assetPath("/images/tower-hero.jpg")}
               alt={`Z&C Tower ${selected.name}`}
               initial={{ opacity: 0.65, scale: 0.97 }}
               animate={{

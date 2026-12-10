@@ -9,6 +9,7 @@ import {
   useMotionValueEvent,
 } from "framer-motion";
 import { Utensils, Palette, ChefHat, Sparkles } from "lucide-react";
+import { assetPath } from "@/lib/assets";
 
 /**
  * KỸ THUẬT 3: Sticky Multi-Stage Scrollytelling (4 Chế độ biến hình 4-in-1)
@@ -195,7 +196,7 @@ export default function StickyFeatureShowcase() {
                 className="absolute inset-0"
               >
                 <img
-                  src={mode.image}
+                  src={assetPath(mode.image)}
                   alt={mode.title}
                   className="h-full w-full object-cover"
                 />

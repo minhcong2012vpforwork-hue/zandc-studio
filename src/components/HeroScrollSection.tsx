@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import { ChevronDown, ShieldCheck } from "lucide-react";
+import { assetPath } from "@/lib/assets";
 
 /**
  * KỸ THUẬT 1: Scroll-Linked Hero Zoom & Warm Parallax Split
@@ -109,7 +110,7 @@ export default function HeroScrollSection() {
         >
           <div className="relative overflow-hidden rounded-[2rem] shadow-[0_30px_80px_rgba(120,90,60,0.14)]">
             <img
-              src="/images/tower-hero.jpg"
+              src={assetPath("/images/tower-hero.jpg")}
               alt="Z&C Tower 4-in-1 Montessori Learning Tower"
               className="mx-auto max-h-[54vh] w-full object-cover"
             />

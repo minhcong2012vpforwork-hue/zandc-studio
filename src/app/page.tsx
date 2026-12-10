@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import HomeCatalogSection from "@/components/HomeCatalogSection";
+import { assetPath } from "@/lib/assets";
 
 const PILLARS = [
   {
@@ -182,7 +183,7 @@ export default function HomePage() {
               className="group block overflow-hidden rounded-[2rem] border border-white/80 bg-white shadow-lg"
             >
               <img
-                src="/images/tower-hero.jpg"
+                src={assetPath("/images/tower-hero.jpg")}
                 alt="Z&C Tower 4-in-1 Flagship"
                 className="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105"
               />

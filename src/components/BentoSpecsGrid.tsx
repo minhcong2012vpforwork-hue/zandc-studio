@@ -10,6 +10,7 @@ import {
   Sparkles,
   Clock,
 } from "lucide-react";
+import { assetPath } from "@/lib/assets";
 
 /**
  * KỸ THUẬT 4: Warm Apple Bento Grid + Mouse-Tracking Spotlight + Viewport Stagger
@@ -109,7 +110,7 @@ export default function BentoSpecsGrid() {
               </div>
               <div className="overflow-hidden rounded-2xl border border-stone-200/80 sm:col-span-5">
                 <img
-                  src="/images/tower-detail.jpg"
+                  src={assetPath("/images/tower-detail.jpg")}
                   alt="Cận cảnh bo góc gỗ Bạch Dương và chốt khóa an toàn"
                   className="aspect-square w-full object-cover transition duration-500 group-hover:scale-105"
                 />

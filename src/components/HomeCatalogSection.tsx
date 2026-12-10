@@ -17,6 +17,7 @@ import {
   ProductCategory,
   ProductItem,
 } from "@/data/products";
+import { assetPath } from "@/lib/assets";
 
 export default function HomeCatalogSection() {
   const [activeCategory, setActiveCategory] = useState<ProductCategory>("all");
@@ -103,7 +104,7 @@ export default function HomeCatalogSection() {
                 {/* Product Image */}
                 <div className="relative aspect-[4/3] overflow-hidden bg-[#F4EFE6]">
                   <img
-                    src={product.image}
+                    src={assetPath(product.image)}
                     alt={product.name}
                     className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-105"
                   />
@@ -205,7 +206,7 @@ export default function HomeCatalogSection() {
 
               <div className="bg-[#F4EFE6] md:col-span-6">
                 <img
-                  src={quickView.image}
+                  src={assetPath(quickView.image)}
                   alt={quickView.name}
                   className="h-full w-full object-cover"
                 />
