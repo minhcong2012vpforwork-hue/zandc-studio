@@ -102,7 +102,10 @@ export default function HomeCatalogSection() {
                 className="group flex flex-col overflow-hidden rounded-[2rem] border border-stone-200/90 bg-white shadow-[0_10px_35px_rgba(120,90,60,0.06)] transition-shadow hover:border-[#B47B44]/40 hover:shadow-[0_20px_50px_rgba(120,90,60,0.12)]"
               >
                 {/* Product Image */}
-                <div className="relative aspect-[4/3] overflow-hidden bg-[#F4EFE6]">
+                <Link
+                  href={product.route}
+                  className="relative block aspect-[4/3] overflow-hidden bg-[#F4EFE6]"
+                >
                   <img
                     src={assetPath(product.image)}
                     alt={product.name}
@@ -119,7 +122,7 @@ export default function HomeCatalogSection() {
                       </span>
                     )}
                   </div>
-                </div>
+                </Link>
 
                 {/* Card Body */}
                 <div className="flex flex-1 flex-col justify-between p-7">
@@ -148,27 +151,27 @@ export default function HomeCatalogSection() {
                       {product.dimensions}
                     </span>
 
-                    {product.slug ? (
+                    <div className="flex items-center gap-2">
+                      {product.id !== "zc-tower" && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setQuickView(product);
+                            setAddedId(null);
+                          }}
+                          className="rounded-full border border-stone-200 bg-[#FAF8F5] px-3.5 py-2.5 text-xs font-medium text-stone-600 transition hover:border-stone-400 hover:text-stone-900"
+                        >
+                          Xem nhanh
+                        </button>
+                      )}
                       <Link
-                        href={product.slug}
+                        href={product.route}
                         className="inline-flex items-center gap-1.5 rounded-full bg-[#1C1917] px-5 py-2.5 text-xs font-semibold text-[#FAF8F5] transition hover:bg-[#9A6330]"
                       >
-                        <span>Trải nghiệm Scroll-telling</span>
+                        <span>Xem chi tiết</span>
                         <ArrowRight className="h-3.5 w-3.5" />
                       </Link>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setQuickView(product);
-                          setAddedId(null);
-                        }}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-stone-300 bg-[#FAF8F5] px-5 py-2.5 text-xs font-semibold text-[#1C1917] transition hover:border-[#1C1917] hover:bg-[#1C1917] hover:text-[#FAF8F5]"
-                      >
-                        <span>Xem nhanh chi tiết</span>
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </button>
-                    )}
+                    </div>
                   </div>
                 </div>
               </motion.article>
