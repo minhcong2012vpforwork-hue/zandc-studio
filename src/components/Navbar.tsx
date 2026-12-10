@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { motion, useScroll, useSpring } from "framer-motion";
-import { Trees, Eye, EyeOff, ArrowLeft } from "lucide-react";
+import { Eye, EyeOff, ArrowLeft } from "lucide-react";
+import { assetPath } from "@/lib/assets";
 
 interface NavbarProps {
   variant?: "home" | "detail";
@@ -28,12 +29,14 @@ export default function Navbar({
         <div className="flex items-center gap-4">
           <Link
             href="/"
-            className="flex items-center gap-2 text-sm font-semibold tracking-tight text-stone-900"
+            className="flex items-center"
+            aria-label="Z&C Studio — Trang chủ"
           >
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#B47B44]/15 text-[#9A6330]">
-              <Trees className="h-4 w-4" />
-            </span>
-            <span>Z&C Studio</span>
+            <img
+              src={assetPath("/images/logo.png")}
+              alt="Z&C Studio — Montessori Kids Furniture"
+              className="h-9 w-auto object-contain mix-blend-multiply"
+            />
           </Link>
 
           {variant === "detail" && (
